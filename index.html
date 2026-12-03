@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="description" content="凱特的日常養髮攻略：從頭皮清潔、保養到飲食營養，養成自己的養髮習慣。">
+<meta property="og:title" content="凱特的日常養髮攻略｜Kate's Hair Care">
+<meta property="og:description" content="不用一次買一堆養髮產品，先了解自己需要什麼！">
+<title>凱特的日常養髮攻略</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>
+/*
+ VOICE: 像朋友分享的溫柔筆記，不推銷
+ IDEA: 一本韓系生活手帳：攻略頁、營養小卡、勾選問卷
+ PICTURE: 頭皮像土壤、頭髮像長出來的植物（原創 SVG）
+ COLOUR & TYPE: 鼠尾草綠 / 奶油白 / 燕麥色；Noto Sans TC + Noto Serif TC 標題
+ LAYOUT: 單欄 Mobile First，最寬 560px，底部固定主要按鈕
+*/
+:root{
+  color-scheme:light;
+  --sage:#879B85;--sage-d:#6C8069;--sage-l:#E4EBE2;
+  --cream:#FAF7F2;--oat:#EDE5D8;--oat-d:#D9CDBA;
+  --ink:#403D39;--ink-2:#6F6A63;--card:#FFFFFF;--line:#E7E0D4;
+  --warn:#A8735A;--warn-bg:#F6ECE4;
+  --r:18px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font:16px/1.75 "Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;
+  overflow-x:clip;padding-bottom:calc(92px + var(--safe-b))}
+h1,h2,h3{line-height:1.3;margin:0;font-weight:700}
+h2{font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:600;font-size:24px;text-wrap:balance}
+h3{font-size:17px}
+p{margin:0 0 .8em}
+button,input,textarea,a{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px;border-radius:10px}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.94);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding-top:var(--safe-t);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px}
+.brand{font-size:13px;letter-spacing:.04em;color:var(--sage-d);font-weight:700}
+.readpct{font-size:13px;color:var(--ink-2)}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-size:13px;text-decoration:none;padding:5px 12px;border-radius:99px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink-2)}
+.nav a.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.bar{height:3px;background:var(--oat)}
+.bar i{display:block;height:100%;width:0;background:var(--sage);transition:width .15s linear}
+
+/* hero */
+.hero{padding:28px 0 8px}
+.eyebrow{font-size:13px;color:var(--sage-d);font-weight:700;letter-spacing:.06em}
+.hero h1{font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:600;font-size:clamp(32px,9vw,42px);line-height:1.15;margin:6px 0 12px}
+.hero .lead{font-size:17px;margin-bottom:4px}
+.hero .sub{color:var(--ink-2)}
+.art{margin:18px -18px 18px;background:var(--oat);border-radius:0}
+.art svg{display:block;width:100%;height:auto}
+.btns{display:grid;gap:10px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 18px;
+  border-radius:14px;border:1.5px solid var(--sage);background:var(--sage);color:#fff;font-weight:700;
+  text-decoration:none;text-align:center;font-size:16px;line-height:1.3}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card);color:var(--sage-d)}
+.btn.soft{background:var(--oat);border-color:var(--oat);color:var(--ink)}
+.btn.text{background:none;border-color:transparent;color:var(--ink-2);font-weight:500;min-height:44px}
+.btn[disabled]{opacity:.45}
+
+/* sections */
+section{padding:34px 0 6px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--sage-l);display:grid;place-items:center}
+.ico svg{width:26px;height:26px;stroke:var(--sage-d);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.kicker{font-size:13px;color:var(--sage-d);font-weight:700;display:block;margin-bottom:2px}
+.card{background:var(--card);border-radius:var(--r);padding:20px;border:1px solid var(--line);margin-bottom:14px}
+.quote{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:22px;line-height:1.5;color:var(--sage-d);
+  padding:16px 0 16px 16px;border-left:3px solid var(--oat-d);margin:12px 0 16px}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding:9px 0 9px 30px;border-bottom:1px dashed var(--line)}
+.ticks li:last-child{border-bottom:0}
+.ticks li::before{content:"";position:absolute;left:2px;top:15px;width:16px;height:16px;border-radius:50%;
+  border:1.5px solid var(--sage);background:radial-gradient(circle,var(--sage) 0 3px,transparent 3.5px)}
+.habit{background:var(--oat);border-radius:var(--r);padding:18px 18px 14px;margin-bottom:14px;position:relative}
+.habit-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:700;font-size:15px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;
+  font-family:"Noto Serif TC",serif;font-size:15px}
+.habit p:last-child{margin-bottom:0}
+.small{font-size:13px;color:var(--ink-2);line-height:1.65}
+
+/* metaphor */
+.meta3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.meta3 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.meta3 b{display:block;font-size:15px}
+.meta3 span{font-size:13px;color:var(--ink-2)}
+.meta3 svg{width:28px;height:28px;stroke:var(--sage-d);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* nutrients */
+.nut-tools{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px}
+.linkbtn{background:none;border:0;color:var(--sage-d);font-weight:700;font-size:14px;padding:10px 4px;min-height:44px}
+details.nut{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+details.nut summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:56px;cursor:pointer}
+details.nut summary::-webkit-details-marker{display:none}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sage-l);color:var(--sage-d);
+  font-size:13px;font-weight:700;display:grid;place-items:center}
+.nut-name{flex:1;font-weight:700}
+.chev{flex:none;width:20px;height:20px;stroke:var(--ink-2);fill:none;stroke-width:1.6;transition:transform .2s}
+details[open] .chev{transform:rotate(180deg)}
+.nut-body{padding:0 16px 16px 56px}
+.nut-body dl{margin:0;display:grid;gap:6px}
+.nut-body dt{font-size:13px;color:var(--sage-d);font-weight:700}
+.nut-body dd{margin:0 0 4px}
+.food{display:flex;flex-wrap:wrap;gap:6px}
+.food span{background:var(--oat);border-radius:99px;padding:2px 10px;font-size:14px}
+.note{background:var(--sage-l);border-radius:14px;padding:14px 16px;font-size:14px;margin:12px 0 14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--sage-d);background:var(--card);
+  border:1px solid var(--sage);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.closing{text-align:center;font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:18px;color:var(--sage-d);
+  padding:10px 8px 0;text-wrap:balance}
+
+/* quiz */
+.quiz{background:var(--card);border-radius:22px;border:1px solid var(--line);padding:20px 18px 16px}
+.qprog{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.qbar{height:6px;border-radius:99px;background:var(--oat);overflow:hidden;margin-bottom:10px}
+.qbar i{display:block;height:100%;width:0;background:var(--sage);border-radius:99px;transition:width .25s}
+.dots{display:flex;gap:6px;margin-bottom:18px}
+.dots button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--oat-d);background:#fff;font-size:12px;color:var(--ink-2);padding:0}
+.dots button.done{background:var(--sage-l);border-color:var(--sage);color:var(--sage-d)}
+.dots button.cur{background:var(--sage);border-color:var(--sage);color:#fff}
+.qtitle{font-size:19px;margin-bottom:4px}
+.qhint{font-size:13px;color:var(--ink-2);margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 14px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--cream);cursor:pointer;line-height:1.45}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:22px;height:22px;border:1.5px solid var(--oat-d);border-radius:7px;background:#fff;display:grid;place-items:center}
+.opt.radio .box{border-radius:50%}
+.box svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.4;opacity:0}
+.opt.sel{border-color:var(--sage);background:var(--sage-l)}
+.opt.sel .box{background:var(--sage);border-color:var(--sage)}
+.opt.sel .box svg{opacity:1}
+.opt:has(input:focus-visible){outline:3px solid var(--sage);outline-offset:2px}
+.field{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;resize:vertical}
+.field:focus{border-color:var(--sage);outline:none}
+.count{text-align:right;font-size:12px;color:var(--ink-2);margin-top:4px}
+.qnav{display:grid;grid-template-columns:1fr auto 1.4fr;gap:8px;margin-top:18px;align-items:center}
+.selcount{font-size:13px;color:var(--sage-d);min-height:20px;margin-top:10px}
+.saved{font-size:12px;color:var(--ink-2);text-align:center;margin-top:10px}
+
+/* result */
+.sum{background:var(--card);border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.sum-h{background:var(--sage);color:#fff;padding:20px 20px 18px;position:relative}
+.sum-h h3{font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:600;font-size:22px}
+.sum-h p{margin:4px 0 0;font-size:13px;opacity:.9}
+.sum-h svg{position:absolute;right:14px;top:12px;width:64px;height:64px;opacity:.35;stroke:#fff;fill:none;stroke-width:1.3}
+.sum-b{padding:6px 20px 18px}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row dt{font-size:13px;color:var(--sage-d);font-weight:700;margin-bottom:6px}
+.row dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--oat);border-radius:99px;padding:3px 11px;font-size:14px;line-height:1.5}
+.empty{color:var(--ink-2);font-size:14px}
+.focus{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:10px}
+.focus h4{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}
+.focus h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage)}
+.because{font-size:13px;color:var(--ink-2);margin-bottom:6px}
+.focus ul{margin:0;padding-left:1.2em}
+.focus li{margin:3px 0}
+.doc{background:var(--warn-bg);border-radius:var(--r);padding:16px 18px;margin:12px 0;border:1px solid #EAD6C8}
+.doc b{color:var(--warn)}
+.disclaim{font-size:13px;color:var(--ink-2);margin:6px 2px 16px}
+.share{background:var(--oat);border-radius:22px;padding:20px 18px}
+.share h3{margin-bottom:6px}
+.msg{min-height:0;font-size:14px;border-radius:12px;margin-top:10px}
+.msg.show{padding:12px 14px;background:var(--card);border:1px solid var(--sage)}
+.msg.err{border-color:var(--warn)}
+details.preview{margin-top:12px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+details.preview summary{padding:12px 14px;min-height:44px;font-size:14px;font-weight:700;color:var(--sage-d);cursor:pointer}
+.preview .in{padding:0 14px 14px}
+.preview textarea{font-size:16px;line-height:1.6;min-height:260px;background:var(--cream);-webkit-user-select:text;user-select:text}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.more .btn{font-size:14px;padding:10px 6px;min-height:48px}
+
+/* notes */
+.notes{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 6px}
+.notes p{font-size:15px}
+.foot{text-align:center;font-size:12px;color:var(--ink-2);padding:26px 0 10px}
+
+/* fixed bottom action */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + var(--safe-b));
+  background:linear-gradient(to top,rgba(250,247,242,1) 70%,rgba(250,247,242,0));transition:transform .25s,opacity .25s}
+.dock.hide{transform:translateY(110%);opacity:0;pointer-events:none}
+.dock .btn{width:100%;max-width:528px;margin:0 auto;box-shadow:0 6px 18px rgba(64,61,57,.14)}
+
+/* toast + sheet */
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translate(-50%,20px);z-index:50;
+  background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:88vw;opacity:0;
+  pointer-events:none;transition:.25s;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(64,61,57,.4);display:none;align-items:flex-end;justify-content:center}
+.sheet.show{display:flex}
+.sheet-c{background:var(--cream);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + var(--safe-b))}
+.sheet-c h3{margin-bottom:6px}
+.sheet-c .btns{margin-top:16px}
+[hidden]{display:none!important}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (min-width:600px){.btns.two{grid-template-columns:1fr 1fr}.art{margin:18px 0;border-radius:22px;overflow:hidden}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="top-row">
+      <span class="brand">KATE'S HAIR CARE</span>
+      <span class="readpct" id="readPct" aria-live="off">閱讀進度 0%</span>
+    </div>
+    <nav class="nav" id="nav" aria-label="攻略章節">
+      <a href="#story">我的故事</a>
+      <a href="#clean">洗乾淨頭皮</a>
+      <a href="#care">頭皮養護</a>
+      <a href="#food">營養</a>
+      <a href="#life">生活習慣</a>
+      <a href="#check">自我檢測</a>
+      <a href="#result" id="navResult" hidden>我的摘要</a>
+      <a href="#notes">注意事項</a>
+    </nav>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="readBar"></i></div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 首頁封面 -->
+  <section class="hero" id="home">
+    <span class="eyebrow">KATE'S HAIR CARE</span>
+    <h1>凱特的日常養髮攻略</h1>
+    <p class="lead">從頭皮到飲食，養成自己的養髮習慣。</p>
+    <p class="sub">不用一次買一堆養髮產品，先了解自己需要什麼！</p>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 230" role="img">
+        <defs>
+          <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9CDBA"/><stop offset="1" stop-color="#C9BBA4"/></linearGradient>
+          <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FAF7F2" stop-opacity=".6"/></linearGradient>
+          <g id="leaf"><path d="M0 0 C 8 -10, 22 -10, 28 -2 C 20 4, 8 6, 0 0 Z" fill="#879B85"/><path d="M2 -1 C 10 -4, 18 -4, 26 -2" stroke="#E4EBE2" stroke-width="1" fill="none"/></g>
+        </defs>
+        <circle cx="318" cy="62" r="36" fill="url(#sun)"/>
+        <circle cx="318" cy="62" r="50" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1"/>
+        <path d="M0 178 C 90 150, 300 150, 400 176 L400 230 L0 230 Z" fill="url(#soil)"/>
+        <path d="M0 186 C 100 162, 300 162, 400 184" stroke="#FAF7F2" stroke-opacity=".7" stroke-width="1.5" fill="none"/>
+        <g fill="#B8A98F" opacity=".7"><circle cx="70" cy="205" r="3"/><circle cx="150" cy="214" r="2"/><circle cx="250" cy="208" r="3"/><circle cx="330" cy="216" r="2"/><circle cx="110" cy="196" r="1.6"/><circle cx="292" cy="198" r="1.6"/></g>
+        <!-- hair strands growing like plants -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M150 170 C 140 130, 168 100, 150 60" stroke="#6C8069" stroke-width="3"/>
+          <path d="M175 168 C 180 120, 160 92, 184 46" stroke="#879B85" stroke-width="3"/>
+          <path d="M200 167 C 212 128, 190 100, 214 64" stroke="#6C8069" stroke-width="3"/>
+          <path d="M225 168 C 220 134, 246 110, 236 78" stroke="#879B85" stroke-width="3"/>
+          <path d="M128 172 C 122 146, 134 128, 124 104" stroke="#A7B6A4" stroke-width="2.5"/>
+          <path d="M250 171 C 258 150, 248 132, 262 110" stroke="#A7B6A4" stroke-width="2.5"/>
+        </g>
+        <use href="#leaf" transform="translate(152 110) rotate(-28)"/>
+        <use href="#leaf" transform="translate(150 86) rotate(200) scale(.8)"/>
+        <use href="#leaf" transform="translate(178 92) rotate(-150) scale(.85)"/>
+        <use href="#leaf" transform="translate(184 64) rotate(-40) scale(.9)"/>
+        <use href="#leaf" transform="translate(207 108) rotate(-20) scale(.9)"/>
+        <use href="#leaf" transform="translate(236 104) rotate(190) scale(.8)"/>
+        <use href="#leaf" transform="translate(238 92) rotate(-35) scale(.75)"/>
+        <use href="#leaf" transform="translate(126 128) rotate(195) scale(.65)"/>
+        <use href="#leaf" transform="translate(258 132) rotate(-30) scale(.65)"/>
+        <!-- watering drops -->
+        <g fill="#FFFFFF" opacity=".9"><path d="M60 70 c4 6 6 9 6 12 a6 6 0 0 1 -12 0 c0 -3 2 -6 6 -12z"/><path d="M84 104 c3 5 5 7 5 9 a5 5 0 0 1 -10 0 c0 -2 2 -4 5 -9z"/><path d="M48 124 c3 4 4 6 4 8 a4 4 0 0 1 -8 0 c0 -2 1 -4 4 -8z"/></g>
+      </svg>
+    </div>
+    <div class="btns two">
+      <a class="btn" href="#story" data-go="story">開始閱讀攻略</a>
+      <a class="btn ghost" href="#check" data-go="check">直接進行養髮習慣檢測</a>
+    </div>
+  </section>
+
+  <!-- 2. 我的養髮故事 -->
+  <section id="story" data-read>
+    <div class="sec-h">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M18 8h2v13H8"/><path d="M8 9h6M8 13h6"/></svg></span>
+      <div><span class="kicker">開始之前</span><h2>我的養髮故事</h2></div>
+    </div>
+    <div class="card">
+      <p>你們聽過最走心的一句話是什麼？</p>
+      <p>我是：</p>
+      <p class="quote">「欸！你是不是要禿頭了？」</p>
+      <p>從那之後，我才開始認真研究自己的養髮習慣。</p>
+      <p>原本以為換個洗髮精就好，後來才發現，頭皮清潔、日常保養、飲食營養，其實都很重要。</p>
+      <p style="margin:0">以下是我整理的日常養髮方法，分享給跟我一樣開始在意髮量的你！</p>
+    </div>
+  </section>
+
+  <!-- 3. 攻略一 -->
+  <section id="clean" data-read>
+    <div class="sec-h">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c3.5 4.5 6 7.6 6 10.5A6 6 0 0 1 6 13.5C6 10.6 8.5 7.5 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/></svg></span>
+      <div><span class="kicker">攻略一</span><h2>洗乾淨頭皮</h2></div>
+    </div>
+    <div class="card">
+      <ul class="ticks">
+        <li>選擇適合自己頭皮狀況的洗髮精。</li>
+        <li>避免使用造成頭皮乾燥或刺激的清潔產品。</li>
+        <li>依照頭皮出油狀況調整洗頭頻率。</li>
+        <li>洗頭水溫不要過高。</li>
+        <li>使用指腹按摩清潔頭皮，不要用指甲抓。</li>
+        <li>將洗髮精充分沖洗乾淨。</li>
+      </ul>
+    </div>
+    <div class="habit">
+      <div class="habit-h"><span class="avatar">K</span>凱特的日常習慣</div>
+      <p>我自己習慣每天洗頭、每次洗兩遍，但每個人的頭皮狀況不同，不一定要跟我一樣洗兩次。</p>
+    </div>
+  </section>
+
+  <!-- 4. 攻略二 -->
+  <section id="care" data-read>
+    <div class="sec-h">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg></span>
+      <div><span class="kicker">攻略二</span><h2>做好頭皮養護</h2></div>
+    </div>
+    <div class="card">
+      <ul class="ticks">
+        <li>洗完頭後將頭皮吹乾。</li>
+        <li>避免吹風機溫度過高。</li>
+        <li>依照自己的需求使用頭皮養護液。</li>
+        <li>避免長時間綁過緊的髮型。</li>
+        <li>減少過度染燙及高溫造型。</li>
+      </ul>
+    </div>
+    <div class="habit">
+      <div class="habit-h"><span class="avatar">K</span>凱特的日常習慣</div>
+      <p>洗完頭、吹乾頭皮後，我會依照產品使用說明使用頭皮養護液，把頭皮保養變成日常習慣。</p>
+    </div>
+  </section>
+
+  <!-- 5. 攻略三 -->
+  <section id="food" data-read>
+    <div class="sec-h">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg></span>
+      <div><span class="kicker">攻略三</span><h2>吃足頭髮需要的營養</h2></div>
+    </div>
+    <div class="card">
+      <p>頭皮就像土壤，毛囊就像工廠，而營養就是製造頭髮的原料。</p>
+      <div class="meta3" aria-label="頭皮、毛囊與營養的比喻">
+        <div><svg viewBox="0 0 24 24"><path d="M3 16c3-2 15-2 18 0v4H3z"/><path d="M12 16V9M12 11c-2 0-3-1-3-3 2 0 3 1 3 3zM12 10c2 0 3-1 3-3-2 0-3 1-3 3z"/></svg><b>頭皮</b><span>土壤</span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M3 20V10l5 3V10l5 3V6h3v14z"/><path d="M18 20V4h3v16M2 20h20"/></svg><b>毛囊</b><span>工廠</span></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg><b>營養</b><span>原料</span></div>
+      </div>
+      <p style="margin:10px 0 0">頭髮主要由角蛋白構成，除了蛋白質，毛囊正常運作也需要多種維生素及礦物質。</p>
+    </div>
+
+    <div class="nut-tools">
+      <h3>11 種營養知識卡片</h3>
+      <button class="linkbtn" id="toggleAll" type="button" aria-pressed="false">全部展開</button>
+    </div>
+    <div id="nutList"></div>
+    <p class="note"><b>另外補充：</b>維生素 K 也是人體必需營養素，但目前沒有充分證據顯示額外補充能直接改善掉髮。</p>
+
+    <div class="habit">
+      <div class="habit-h"><span class="avatar">K</span>凱特的日常飲食習慣<span class="tag">個人經驗分享</span></div>
+      <ul class="ticks">
+        <li>每天吃早餐。</li>
+        <li>每餐盡量攝取足夠蛋白質。</li>
+        <li>搭配蔬菜、水果及適量優質油脂。</li>
+        <li>避免過度節食。</li>
+        <li>忙碌時，我也會喝含絲素肽的肽纖飲，作為日常營養補充的一部分。</li>
+      </ul>
+      <p class="small" style="margin-top:8px">這是我自己的日常飲食習慣，營養補充品不能取代均衡飲食，也不是治療掉髮的方法。每個人狀況不同，適合我的不一定適合你。</p>
+    </div>
+  </section>
+
+  <!-- 6. 攻略四 -->
+  <section id="life" data-read>
+    <div class="sec-h">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M16 4v3M14.5 5.5h3"/></svg></span>
+      <div><span class="kicker">攻略四</span><h2>別忽略生活習慣</h2></div>
+    </div>
+    <div class="card">
+      <ul class="ticks">
+        <li>維持充足睡眠。</li>
+        <li>避免長期熬夜。</li>
+        <li>適度運動。</li>
+        <li>管理生活壓力。</li>
+        <li>避免短期快速減重。</li>
+        <li>維持足夠熱量及均衡飲食。</li>
+      </ul>
+    </div>
+    <p class="closing">養髮不是一天兩天就能看到改變，<br>重點是建立自己可以長期維持的生活習慣。</p>
+  </section>
+
+  <!-- 7. 自我檢測 -->
+  <section id="check" data-read>
+    <div class="sec-h">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10.5l1.5 1.5 3-3M8.5 16.5l1.5 1.5 3-3"/></svg></span>
+      <div><span class="kicker">約 2 分鐘・全部選填</span><h2>養髮習慣自我檢測</h2></div>
+    </div>
+    <p class="small" style="margin-bottom:14px">每一題都可以跳過，不需要留下任何個人資料。你勾選的內容只會暫存在這支手機的瀏覽器裡。</p>
+    <div class="quiz" id="quiz">
+      <div class="qprog"><span id="qStepTxt">第 1 題 / 共 7 題</span><span id="qDoneTxt">已作答 0 題</span></div>
+      <div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="1" id="qBarWrap"><i id="qBar"></i></div>
+      <div class="dots" id="dots" aria-label="題目跳轉"></div>
+      <div id="qBody" aria-live="polite"></div>
+      <div class="selcount" id="selCount"></div>
+      <div class="qnav">
+        <button class="btn ghost" type="button" id="prevBtn">上一步</button>
+        <button class="btn text" type="button" id="skipBtn">跳過</button>
+        <button class="btn" type="button" id="nextBtn">下一步</button>
+      </div>
+      <p class="saved" id="savedTxt">答案會自動暫存</p>
+    </div>
+  </section>
+
+  <!-- 8 & 9. 摘要 + 複製 + IG -->
+  <section id="result" hidden>
+    <div class="sec-h">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg></span>
+      <div><span class="kicker">根據你的勾選整理</span><h2>我的養髮狀況摘要</h2></div>
+    </div>
+
+    <div class="sum" id="sumCard">
+      <div class="sum-h">
+        <svg viewBox="0 0 64 64"><path d="M20 56c-2-14 8-20 4-36M32 56c2-16-6-22 0-44M44 56c-2-12 8-18 2-32"/></svg>
+        <h3>我的養髮習慣檢測</h3>
+        <p id="sumDate"></p>
+      </div>
+      <dl class="sum-b" id="sumRows"></dl>
+    </div>
+
+    <h3 style="margin:24px 0 10px">可以先留意的日常保養方向</h3>
+    <div id="focusList"></div>
+    <div id="docBox"></div>
+    <p class="disclaim">以上是依照你勾選內容整理的日常保養方向，不是醫療診斷，也沒有任何分數或風險評估。</p>
+
+    <div class="share" id="share">
+      <h3 id="shareTitle">想讓凱特幫你看看嗎？</h3>
+      <p class="small" id="shareSub">複製後回到 IG 私訊貼上就好。要不要分享、分享多少，都由你決定。</p>
+      <div class="btns">
+        <button class="btn" type="button" id="copyBtn">一鍵複製我的養髮狀況</button>
+        <a class="btn ghost" id="igBtn" href="#" rel="noopener">前往 IG 私訊凱特</a>
+      </div>
+      <div class="msg" id="copyMsg" role="status" aria-live="polite"></div>
+      <details class="preview" id="preview">
+        <summary>預覽要分享的文字（也可手動複製）</summary>
+        <div class="in">
+          <textarea class="field" id="copyText" readonly aria-label="要分享的文字"></textarea>
+          <button class="btn soft" type="button" id="selectAllBtn" style="margin-top:8px;width:100%">全選文字</button>
+          <p class="small" style="margin:8px 0 0">若自動複製沒有反應：點「全選文字」，或長按上方文字 →「全選」→「拷貝」。</p>
+        </div>
+      </details>
+    </div>
+    <div class="more">
+      <button class="btn ghost" type="button" id="editBtn">修改我的答案</button>
+      <button class="btn ghost" type="button" id="resetBtn">重新填寫</button>
+      <button class="btn ghost" type="button" id="backBtn">返回養髮攻略</button>
+    </div>
+  </section>
+
+  <!-- 10. 注意事項 -->
+  <section id="notes" data-read>
+    <div class="sec-h">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="M12 8v5M12 16v.5"/></svg></span>
+      <div><span class="kicker">請一定要看</span><h2>注意事項及隱私聲明</h2></div>
+    </div>
+    <div class="notes">
+      <p>本攻略為個人日常保養經驗及一般營養知識分享，不屬於醫療診斷或治療建議。</p>
+      <p>營養補充並非越多越好，過量攝取維生素 A、硒等營養素反而可能造成掉髮。</p>
+      <p>若有突然大量掉髮、局部禿髮、髮量持續減少或頭皮發炎等情形，建議尋求皮膚科醫師評估。</p>
+      <p>你的填寫內容僅暫存在目前使用的瀏覽器，不會自動傳送給凱特。你可以自行決定是否複製及分享，並可隨時清除資料。</p>
+      <p>若後續介紹的產品涉及本人販售或佣金收益，將主動告知。</p>
+    </div>
+    <div class="btns" style="margin-top:14px">
+      <button class="btn soft" type="button" id="clearBtn">清除我所有填寫的資料</button>
+    </div>
+    <p class="foot">Kate's Hair Care・凱特的日常養髮攻略 V1.0<br>本網站不使用任何追蹤或分析工具</p>
+  </section>
+</main>
+
+<div class="dock" id="dock"><button class="btn" type="button" id="dockBtn">開始養髮習慣檢測</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-c">
+    <h3 id="sheetTitle"></h3>
+    <p class="small" id="sheetText"></p>
+    <div class="btns two">
+      <button class="btn ghost" type="button" id="sheetNo">取消</button>
+      <button class="btn" type="button" id="sheetYes">確定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   CONFIG 設定區：之後只需要修改這裡
+   IG_USERNAME：你的 Instagram 帳號（不含 @），例如 'kate.daily'
+   留空 '' 時，按鈕不會導向任何網址，會提示使用者回到原本的 IG 私訊
+   ===================================================== */
+const CONFIG = {
+  IG_USERNAME: '',
+  STORAGE_KEY: 'kate-hair-care-v1'
+};
+
+{
+/* ---------- 營養知識卡片（可直接修改文字） ---------- */
+const NUTRIENTS = [
+  { name: '蛋白質', role: '提供合成頭髮角蛋白所需的胺基酸。', foods: ['雞蛋', '豆漿', '魚肉', '雞肉'] },
+  { name: '鐵', role: '維持氧氣輸送，缺乏可能造成掉髮。', foods: ['牛肉', '蛤蜊', '豬肝'] },
+  { name: '鋅', role: '參與蛋白質合成及細胞正常生長。', foods: ['牡蠣', '牛肉', '南瓜籽'] },
+  { name: '維生素 A', role: '維持皮膚及毛囊細胞正常分化。', foods: ['地瓜', '胡蘿蔔'] },
+  { name: '維生素 B7（生物素）', role: '參與胺基酸及脂肪代謝。', foods: ['雞蛋', '堅果'] },
+  { name: '維生素 B12', role: '參與紅血球生成及細胞分裂。', foods: ['肉類', '魚類', '雞蛋'] },
+  { name: '維生素 C', role: '促進鐵質吸收及參與膠原蛋白合成。', foods: ['芭樂', '奇異果'] },
+  { name: '維生素 D', role: '參與毛囊生長週期調節。', foods: ['鮭魚', '蛋黃'] },
+  { name: '維生素 E', role: '抗氧化，協助保護細胞。', foods: ['堅果', '酪梨'] },
+  { name: '硒', role: '參與抗氧化及甲狀腺正常功能。', foods: ['海鮮', '雞蛋'] },
+  { name: 'Omega-3', role: '維持皮膚屏障及正常生理功能。', foods: ['鮭魚', '鯖魚', '亞麻籽'] }
+];
+
+/* ---------- 問卷題目（可直接修改題目及選項） ----------
+   type: 'multi' 複選 / 'single' 單選 / 'text' 文字
+   label: 複製文字裡的標題
+   exclusive: 選了這個選項時，會自動取消其他選項
+   other: 選了這個選項時，會出現補充輸入框 */
+const QUESTIONS = [
+  { id: 'q1', type: 'multi', title: '你目前最在意的頭髮困擾？', label: '目前的困擾',
+    exclusive: '目前沒有困擾，想提前保養', other: '其他',
+    options: ['洗頭時掉髮較多', '梳頭時容易掉髮', '髮絲細軟、扁塌', '感覺髮量變少', '頭頂分線變寬', '頭皮容易出油', '頭皮乾燥', '頭皮容易搔癢或有頭皮屑', '髮絲乾燥、容易斷裂', '目前沒有困擾，想提前保養', '其他'] },
+  { id: 'q2', type: 'multi', title: '你的頭皮清潔及保養習慣？', label: '頭皮清潔及保養習慣',
+    options: ['每天洗頭', '每隔 2–3 天洗頭', '每次洗頭洗兩遍', '使用控油洗髮精', '使用較熱的水洗頭', '有時沒有完全吹乾頭皮', '有使用頭皮養護液', '沒有額外頭皮保養', '不確定自己的頭皮適合什麼產品'] },
+  { id: 'q3', type: 'multi', title: '你的日常飲食習慣？', label: '飲食習慣',
+    options: ['經常不吃早餐', '三餐大多外食', '很少吃蛋、肉或豆類', '很少吃蔬菜水果', '正在減肥或控制飲食', '有補充蛋白質', '有補充維生素或營養品', '飲食大致均衡', '不確定自己吃的營養是否足夠'] },
+  { id: 'q4', type: 'multi', title: '你的生活習慣？', label: '生活習慣',
+    options: ['經常熬夜', '近期壓力較大', '睡眠品質不好', '經常染髮或燙髮', '經常綁緊頭髮', '近期體重快速下降', '生活作息大致正常'] },
+  { id: 'q5', type: 'single', title: '這些困擾持續多久了？', label: '困擾持續時間',
+    options: ['目前沒有困擾', '不到 1 個月', '1–3 個月', '3–6 個月', '半年以上', '不確定'] },
+  { id: 'q6', type: 'multi', title: '你希望凱特提供哪些建議？', label: '希望獲得的建議',
+    exclusive: '暫時只想閱讀攻略',
+    options: ['日常養髮習慣', '洗髮精挑選', '頭皮養護產品', '飲食及營養補充', '想了解凱特目前使用的產品', '想了解產品價格及使用方式', '暫時只想閱讀攻略'] },
+  { id: 'q7', type: 'text', title: '其他想補充的內容', label: '其他補充',
+    placeholder: '例如：最近換了洗髮精、頭皮容易敏感，或有其他想詢問的事情。' }
+];
+const READ_ONLY = '暫時只想閱讀攻略';
+
+/* ---------- 保養關注方向（非診斷） ----------
+   when：勾選到這些選項就顯示；tips：對應的建議（最多顯示 2 項） */
+const FOCUS = [
+  { name: '頭皮清潔', rules: [
+    { when: ['頭皮容易出油'], tip: '依照出油狀況調整洗頭頻率，用指腹按摩後把洗髮精完全沖乾淨。' },
+    { when: ['頭皮容易搔癢或有頭皮屑'], tip: '先選擇溫和、適合自己頭皮的洗髮精，避免用指甲抓頭皮。' },
+    { when: ['使用較熱的水洗頭'], tip: '把洗頭水溫調到微溫，過熱的水容易讓頭皮不舒服。' },
+    { when: ['不確定自己的頭皮適合什麼產品'], tip: '先觀察自己的頭皮是偏油、偏乾還是容易敏感，再挑洗髮精會更有方向。' }
+  ]},
+  { name: '頭皮保濕及舒適度', rules: [
+    { when: ['頭皮乾燥'], tip: '避免清潔力過強的產品，洗頭水溫不要太高。' },
+    { when: ['有時沒有完全吹乾頭皮'], tip: '洗完頭先吹乾頭皮，再吹髮尾，吹風機保持一點距離、不要太燙。' },
+    { when: ['頭皮容易搔癢或有頭皮屑'], tip: '留意最近換過的產品，若搔癢一直沒有改善，可以請皮膚科醫師看看。' }
+  ]},
+  { name: '髮絲養護', rules: [
+    { when: ['髮絲乾燥、容易斷裂'], tip: '減少高溫造型的次數與溫度，梳頭時從髮尾慢慢往上梳開。' },
+    { when: ['經常染髮或燙髮'], tip: '拉長染燙的間隔，給頭皮和髮絲休息的時間。' },
+    { when: ['經常綁緊頭髮'], tip: '換成較鬆的髮型，或每天更換綁髮位置，避免長時間拉扯。' },
+    { when: ['髮絲細軟、扁塌'], tip: '洗後確實吹乾髮根，避免長時間綁太緊的髮型。' }
+  ]},
+  { name: '日常營養攝取', rules: [
+    { when: ['很少吃蛋、肉或豆類'], tip: '每餐放一份蛋白質，例如雞蛋、豆漿、魚肉或雞肉。' },
+    { when: ['經常不吃早餐'], tip: '從簡單的早餐開始，例如茶葉蛋加一杯無糖豆漿。' },
+    { when: ['正在減肥或控制飲食', '近期體重快速下降'], tip: '控制飲食時也要吃足熱量和蛋白質，避免短期快速減重。' },
+    { when: ['很少吃蔬菜水果'], tip: '每天加一份蔬菜和一份水果，例如芭樂、奇異果。' },
+    { when: ['三餐大多外食'], tip: '外食時優先選有蛋白質和蔬菜的組合，例如自助餐的一肉兩菜。' },
+    { when: ['不確定自己吃的營養是否足夠'], tip: '可以對照上方的營養知識卡片，看看哪些食物比較少吃到。' },
+    { when: ['有補充維生素或營養品'], tip: '營養補充不是越多越好，請依照標示使用，避免重複補充同一種營養素。' }
+  ]},
+  { name: '睡眠及生活習慣', rules: [
+    { when: ['經常熬夜', '睡眠品質不好'], tip: '先試著固定上床時間，睡前少滑手機，讓睡眠慢慢規律。' },
+    { when: ['近期壓力較大'], tip: '每天留一點自己的時間，散步、伸展或適度運動都可以。' },
+    { when: ['近期體重快速下降'], tip: '體重下降太快時，記得維持足夠熱量與均衡飲食。' }
+  ]}
+];
+
+/* 出現這些狀況時，提醒可以尋求皮膚科醫師評估 */
+const DOCTOR_TRIGGERS = ['頭頂分線變寬', '感覺髮量變少'];
+const LOSS_ITEMS = ['洗頭時掉髮較多', '梳頭時容易掉髮'];
+const LONG_DURATION = ['3–6 個月', '半年以上'];
+
+/* ================= 以下為程式邏輯 ================= */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const blank = () => ({ answers: { q1: [], q2: [], q3: [], q4: [], q5: '', q6: [], q7: '', q1other: '' }, step: 0, completed: false, updated: 0 });
+let state = blank();
+let memoryOnly = false;
+
+function load() {
+  try {
+    const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      const b = blank();
+      state = { ...b, ...d, answers: { ...b.answers, ...(d.answers || {}) } };
+      if (!(state.step >= 0 && state.step < QUESTIONS.length)) state.step = 0;
+    }
+  } catch (e) { memoryOnly = true; }
+}
+function save() {
+  state.updated = Date.now();
+  try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state)); memoryOnly = false; }
+  catch (e) { memoryOnly = true; }
+  const t = $('#savedTxt');
+  t.textContent = memoryOnly ? '這個瀏覽器無法暫存，重新整理後答案會消失' : '已自動暫存在這支手機的瀏覽器';
+}
+
+/* ---------- toast & sheet ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+let sheetCb = null;
+function ask(title, text, yesLabel, cb) {
+  $('#sheetTitle').textContent = title; $('#sheetText').textContent = text;
+  $('#sheetYes').textContent = yesLabel; sheetCb = cb;
+  $('#sheet').classList.add('show'); $('#sheetNo').focus();
+}
+function closeSheet() { $('#sheet').classList.remove('show'); sheetCb = null; }
+$('#sheetNo').addEventListener('click', closeSheet);
+$('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') closeSheet(); });
+$('#sheetYes').addEventListener('click', () => { const cb = sheetCb; closeSheet(); if (cb) cb(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+
+function goTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.id === 'igBtn') return;
+  const id = a.getAttribute('href').slice(1);
+  if (id && document.getElementById(id)) { e.preventDefault(); goTo(id); }
+});
+
+/* ---------- 營養卡片 ---------- */
+const chev = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+$('#nutList').innerHTML = NUTRIENTS.map((n, i) => `
+  <details class="nut">
+    <summary><span class="num">${i + 1}</span><span class="nut-name">${esc(n.name)}</span>${chev}</summary>
+    <div class="nut-body"><dl>
+      <dt>主要作用</dt><dd>${esc(n.role)}</dd>
+      <dt>日常食物來源</dt><dd class="food">${n.foods.map((f) => `<span>${esc(f)}</span>`).join('')}</dd>
+    </dl></div>
+  </details>`).join('');
+const toggleAll = $('#toggleAll');
+function syncToggle() {
+  const all = [...document.querySelectorAll('details.nut')];
+  const allOpen = all.every((d) => d.open);
+  toggleAll.textContent = allOpen ? '全部收合' : '全部展開';
+  toggleAll.setAttribute('aria-pressed', String(allOpen));
+}
+toggleAll.addEventListener('click', () => {
+  const all = [...document.querySelectorAll('details.nut')];
+  const open = !all.every((d) => d.open);
+  all.forEach((d) => { d.open = open; });
+  syncToggle();
+});
+document.querySelectorAll('details.nut').forEach((d) => d.addEventListener('toggle', syncToggle));
+
+/* ---------- 問卷 ---------- */
+const checkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const isAnswered = (q) => {
+  const v = state.answers[q.id];
+  return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
+};
+
+function renderQuiz() {
+  const i = state.step, q = QUESTIONS[i], n = QUESTIONS.length;
+  const v = state.answers[q.id];
+  let html = `<h3 class="qtitle">Q${i + 1}. ${esc(q.title)}</h3>
+    <p class="qhint">${q.type === 'multi' ? '可複選・選填' : q.type === 'single' ? '單選・選填' : '選填，想到什麼都可以寫'}</p>`;
+  if (q.type === 'text') {
+    html += `<textarea class="field" id="q7Input" rows="5" maxlength="500" placeholder="${esc(q.placeholder)}">${esc(v || '')}</textarea>
+      <div class="count"><span id="q7Count">${(v || '').length}</span> / 500</div>`;
+  } else {
+    const multi = q.type === 'multi';
+    html += `<div class="opts" role="${multi ? 'group' : 'radiogroup'}" aria-label="${esc(q.title)}">` + q.options.map((o, k) => {
+      const on = multi ? v.includes(o) : v === o;
+      return `<label class="opt ${multi ? '' : 'radio'} ${on ? 'sel' : ''}">
+        <input type="${multi ? 'checkbox' : 'radio'}" name="${q.id}" value="${esc(o)}" data-k="${k}" ${on ? 'checked' : ''}>
+        <span class="box">${checkSvg}</span><span>${esc(o)}</span></label>`;
+    }).join('') + '</div>';
+    if (q.other) {
+      const show = v.includes(q.other);
+      html += `<div id="otherWrap" ${show ? '' : 'hidden'} style="margin-top:10px">
+        <input class="field" id="otherInput" type="text" maxlength="100" placeholder="想補充的困擾（選填）" value="${esc(state.answers.q1other || '')}"></div>`;
+    }
+  }
+  $('#qBody').innerHTML = html;
+
+  const done = QUESTIONS.filter(isAnswered).length;
+  $('#qStepTxt').textContent = `第 ${i + 1} 題 / 共 ${n} 題`;
+  $('#qDoneTxt').textContent = `已作答 ${done} 題`;
+  $('#qBar').style.width = ((i + 1) / n * 100) + '%';
+  $('#qBarWrap').setAttribute('aria-valuenow', i + 1);
+  $('#dots').innerHTML = QUESTIONS.map((qq, k) =>
+    `<button type="button" data-step="${k}" class="${k === i ? 'cur' : isAnswered(qq) ? 'done' : ''}" aria-label="第 ${k + 1} 題${isAnswered(qq) ? '（已作答）' : ''}">${k + 1}</button>`).join('');
+  $('#prevBtn').disabled = i === 0;
+  const last = i === n - 1;
+  $('#nextBtn').textContent = last ? '完成，看我的摘要' : '下一步';
+  $('#skipBtn').textContent = last ? '跳過並完成' : '跳過';
+  updateSelCount();
+}
+function updateSelCount() {
+  const q = QUESTIONS[state.step], v = state.answers[q.id];
+  let t = '';
+  if (q.type === 'multi' && v.length) t = `已選 ${v.length} 項`;
+  if (q.type === 'single' && v) t = `已選：${v}`;
+  $('#selCount').textContent = t;
+  const done = QUESTIONS.filter(isAnswered).length;
+  $('#qDoneTxt').textContent = `已作答 ${done} 題`;
+  document.querySelectorAll('#dots button').forEach((b, k) => {
+    b.classList.toggle('done', k !== state.step && isAnswered(QUESTIONS[k]));
+  });
+}
+
+$('#qBody').addEventListener('change', (e) => {
+  const inp = e.target;
+  if (!inp.matches('input[type=checkbox],input[type=radio]')) return;
+  const q = QUESTIONS[state.step];
+  const val = q.options[+inp.dataset.k];
+  if (q.type === 'single') {
+    state.answers[q.id] = val;
+  } else {
+    let arr = state.answers[q.id].filter((x) => x !== val);
+    if (inp.checked) {
+      if (q.exclusive && val === q.exclusive) arr = [];
+      else if (q.exclusive) arr = arr.filter((x) => x !== q.exclusive);
+      arr.push(val);
+    }
+    state.answers[q.id] = q.options.filter((o) => arr.includes(o));
+  }
+  // 同步畫面勾選狀態
+  const cur = state.answers[q.id];
+  document.querySelectorAll('#qBody .opt').forEach((lab) => {
+    const box = lab.querySelector('input');
+    const o = q.options[+box.dataset.k];
+    const on = Array.isArray(cur) ? cur.includes(o) : cur === o;
+    box.checked = on; lab.classList.toggle('sel', on);
+  });
+  if (q.other) {
+    const w = $('#otherWrap');
+    const show = state.answers[q.id].includes(q.other);
+    w.hidden = !show;
+    if (show && inp.checked && val === q.other) setTimeout(() => $('#otherInput').focus(), 50);
+  }
+  if (state.completed) renderResult();
+  save(); updateSelCount(); updateDock();
+});
+$('#qBody').addEventListener('input', (e) => {
+  if (e.target.id === 'q7Input') { state.answers.q7 = e.target.value; $('#q7Count').textContent = e.target.value.length; }
+  else if (e.target.id === 'otherInput') { state.answers.q1other = e.target.value; }
+  else return;
+  if (state.completed) renderResult();
+  save(); updateSelCount();
+});
+$('#dots').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-step]'); if (!b) return;
+  state.step = +b.dataset.step; save(); renderQuiz();
+});
+function step(d) {
+  const n = QUESTIONS.length;
+  if (state.step + d >= n) return finish();
+  state.step = Math.max(0, state.step + d);
+  save(); renderQuiz();
+  const top = $('#quiz').getBoundingClientRect().top;
+  if (top < 60) goTo('check');
+}
+$('#prevBtn').addEventListener('click', () => step(-1));
+$('#nextBtn').addEventListener('click', () => step(1));
+$('#skipBtn').addEventListener('click', () => step(1));
+
+function finish() {
+  state.completed = true; save();
+  renderResult();
+  setTimeout(() => goTo('result'), 30);
+}
+
+/* ---------- 結果 ---------- */
+function allSelected() {
+  const a = state.answers;
+  return [...a.q1, ...a.q2, ...a.q3, ...a.q4, ...a.q6, a.q5].filter(Boolean);
+}
+function q1Display() {
+  const a = state.answers;
+  return a.q1.map((o) => (o === '其他' && a.q1other.trim()) ? `其他（${a.q1other.trim()}）` : o);
+}
+function displayFor(q) {
+  const v = state.answers[q.id];
+  if (q.id === 'q1') return q1Display();
+  if (Array.isArray(v)) return v;
+  return v && String(v).trim() ? [String(v).trim()] : [];
+}
+function buildText() {
+  const lines = ['【我的養髮習慣檢測】', ''];
+  QUESTIONS.forEach((q) => {
+    const items = displayFor(q);
+    lines.push(`${q.label}：`);
+    if (!items.length) lines.push('未填寫');
+    else if (q.type !== 'multi') lines.push(items[0]);
+    else items.forEach((x) => lines.push(`・${x}`));
+    lines.push('');
+  });
+  return lines.join('\n').trim();
+}
+function needDoctor() {
+  const a = state.answers;
+  if (a.q1.some((x) => DOCTOR_TRIGGERS.includes(x))) return true;
+  if (a.q1.some((x) => LOSS_ITEMS.includes(x)) && LONG_DURATION.includes(a.q5)) return true;
+  return false;
+}
+function renderResult() {
+  $('#result').hidden = false; $('#navResult').hidden = false;
+  const d = new Date(state.updated || Date.now());
+  $('#sumDate').textContent = `整理於 ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}・只存在你的手機裡`;
+
+  $('#sumRows').innerHTML = QUESTIONS.map((q) => {
+    const items = displayFor(q);
+    let body;
+    if (!items.length) body = '<span class="empty">未填寫</span>';
+    else if (q.type === 'text') body = `<span style="white-space:pre-wrap">${esc(items[0])}</span>`;
+    else body = `<div class="chips">${items.map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
+    return `<div class="row"><dt>${esc(q.label)}</dt><dd>${body}</dd></div>`;
+  }).join('');
+
+  const sel = allSelected();
+  const cards = FOCUS.map((f) => {
+    const hits = f.rules.filter((r) => r.when.some((w) => sel.includes(w)));
+    if (!hits.length) return '';
+    const because = [...new Set(hits.flatMap((r) => r.when.filter((w) => sel.includes(w))))];
+    const tips = [...new Set(hits.map((r) => r.tip))].slice(0, 2);
+    return `<div class="focus"><h4>${esc(f.name)}</h4>
+      <p class="because">因為你勾選了：${because.map(esc).join('、')}</p>
+      <ul>${tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
+  }).filter(Boolean);
+  $('#focusList').innerHTML = cards.length ? cards.join('') :
+    `<div class="focus"><h4>維持目前的好習慣</h4><ul><li>${sel.length ? '從你勾選的內容來看，目前沒有特別需要調整的方向，繼續維持就很好。' : '你還沒有勾選內容，可以按「修改我的答案」補上，摘要會更貼近你的狀況。'}</li><li>可以回頭看看四個攻略，挑一個最容易開始的習慣試試看。</li></ul></div>`;
+
+  $('#docBox').innerHTML = needDoctor()
+    ? `<div class="doc"><b>溫柔提醒</b><p style="margin:6px 0 0">你勾選的狀況（例如分線變寬、髮量變少，或掉髮狀況持續了一段時間），建議可以找皮膚科醫師評估，了解真正的原因，會比自己猜更安心。</p></div>` : '';
+
+  const readOnly = state.answers.q6.includes(READ_ONLY);
+  $('#shareTitle').textContent = readOnly ? '慢慢看就好' : '想讓凱特幫你看看嗎？';
+  $('#shareSub').textContent = readOnly
+    ? '你選擇暫時只想閱讀攻略，這份摘要就留給自己參考。之後如果想聊聊，再複製分享也可以。'
+    : '複製後回到 IG 私訊貼上就好。要不要分享、分享多少，都由你決定。';
+  $('#igBtn').hidden = readOnly;
+  $('#copyBtn').textContent = readOnly ? '複製這份摘要（自己留存）' : '一鍵複製我的養髮狀況';
+  $('#copyBtn').className = readOnly ? 'btn ghost' : 'btn';
+  $('#copyText').value = buildText();
+  updateDock();
+}
+
+/* ---------- 複製（含 iOS / IG 內建瀏覽器備用） ---------- */
+function legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('aria-hidden', 'true');
+  ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
+  ta.contentEditable = 'true'; ta.readOnly = false;
+  document.body.appendChild(ta);
+  let ok = false;
+  try {
+    const range = document.createRange(); range.selectNodeContents(ta);
+    const s = window.getSelection(); s.removeAllRanges(); s.addRange(range);
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand('copy');
+  } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  try { window.getSelection().removeAllRanges(); } catch (e) {}
+  return ok;
+}
+function showCopyMsg(ok) {
+  const m = $('#copyMsg');
+  m.className = 'msg show' + (ok ? '' : ' err');
+  if (ok) {
+    m.textContent = '已複製！回到 IG 私訊貼上，就可以分享給凱特囉。';
+    toast('已複製！');
+  } else {
+    m.textContent = '這個瀏覽器不支援自動複製。已幫你打開下方文字，請點「全選文字」或長按文字 →「全選」→「拷貝」。';
+    $('#preview').open = true;
+    selectPreview();
+  }
+}
+function selectPreview() {
+  const ta = $('#copyText');
+  try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
+  try { ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+}
+function doCopy() {
+  const text = buildText();
+  $('#copyText').value = text;
+  // 在使用者點擊的當下同時嘗試兩種方式：舊式 execCommand（同步，iOS / IG 內建瀏覽器較穩）
+  // 與 Clipboard API；任一成功就算成功，兩者都失敗才顯示手動複製
+  const legacyOk = legacyCopy(text);
+  const api = navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText;
+  if (api) {
+    let p;
+    try { p = navigator.clipboard.writeText(text); } catch (e) { p = Promise.reject(e); }
+    if (legacyOk) { showCopyMsg(true); p.catch(() => {}); }
+    else p.then(() => showCopyMsg(true), () => showCopyMsg(false));
+  } else showCopyMsg(legacyOk);
+}
+$('#copyBtn').addEventListener('click', doCopy);
+$('#selectAllBtn').addEventListener('click', selectPreview);
+
+/* ---------- Instagram 私訊 ---------- */
+const igName = String(CONFIG.IG_USERNAME || '').trim().replace(/^@/, '');
+const igValid = /^[A-Za-z0-9._]{1,30}$/.test(igName);
+const igBtn = $('#igBtn');
+if (igValid) {
+  igBtn.href = 'https://ig.me/m/' + encodeURIComponent(igName);
+} else {
+  igBtn.removeAttribute('href'); igBtn.setAttribute('role', 'button'); igBtn.tabIndex = 0;
+}
+function igNotSet(e) {
+  if (igValid) return;
+  e.preventDefault();
+  const m = $('#copyMsg');
+  m.className = 'msg show';
+  m.textContent = '請回到原本和凱特的 Instagram 私訊對話，直接貼上剛剛複製的內容就可以了。';
+  toast('請回到原本的 IG 私訊貼上');
+}
+igBtn.addEventListener('click', igNotSet);
+igBtn.addEventListener('keydown', (e) => { if (!igValid && (e.key === 'Enter' || e.key === ' ')) igNotSet(e); });
+
+/* ---------- 修改 / 重新填寫 / 返回 / 清除 ---------- */
+$('#editBtn').addEventListener('click', () => { state.step = 0; save(); renderQuiz(); goTo('check'); });
+$('#backBtn').addEventListener('click', () => goTo('clean'));
+function resetAll(msg, scrollTo) {
+  try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) {}
+  state = blank();
+  $('#result').hidden = true; $('#navResult').hidden = true;
+  $('#copyMsg').className = 'msg'; $('#copyMsg').textContent = '';
+  $('#preview').open = false;
+  renderQuiz(); updateDock(); toast(msg);
+  $('#savedTxt').textContent = '答案會自動暫存';
+  goTo(scrollTo);
+}
+$('#resetBtn').addEventListener('click', () =>
+  ask('要重新填寫嗎？', '目前勾選的答案會全部清空，從第 1 題重新開始。', '重新填寫', () => resetAll('已清空，從第 1 題開始', 'check')));
+$('#clearBtn').addEventListener('click', () =>
+  ask('清除所有填寫資料？', '會刪除這個瀏覽器裡暫存的所有答案與摘要，清除後無法復原。', '確定清除', () => resetAll('已清除所有填寫資料', 'home')));
+
+/* ---------- 閱讀進度、章節標示、底部按鈕 ---------- */
+const navLinks = [...document.querySelectorAll('#nav a')];
+let dockAction = 'check';
+function updateDock() {
+  const dock = $('#dock'), btn = $('#dockBtn');
+  const vh = window.innerHeight;
+  const hero = $('#home').getBoundingClientRect();
+  const quiz = $('#check').getBoundingClientRect();
+  const res = $('#result');
+  const rr = res.hidden ? null : res.getBoundingClientRect();
+  const inQuiz = quiz.top < vh * 0.7 && quiz.bottom > vh * 0.35;
+  const inResult = rr && rr.top < vh * 0.7 && rr.bottom > vh * 0.3;
+  const sheetOpen = $('#sheet').classList.contains('show');
+  let hide = hero.bottom > vh * 0.45 || inQuiz || sheetOpen;
+  if (inResult) {
+    dockAction = 'copy'; btn.textContent = state.answers.q6.includes(READ_ONLY) ? '返回養髮攻略' : '一鍵複製我的養髮狀況';
+    if (state.answers.q6.includes(READ_ONLY)) dockAction = 'back';
+    hide = false;
+  } else if (state.completed) {
+    dockAction = 'result'; btn.textContent = '查看我的養髮摘要';
+  } else {
+    const done = QUESTIONS.filter(isAnswered).length;
+    dockAction = 'check';
+    btn.textContent = done ? `繼續養髮習慣檢測（第 ${state.step + 1} 題）` : '開始養髮習慣檢測';
+  }
+  dock.classList.toggle('hide', hide);
+}
+$('#dockBtn').addEventListener('click', () => {
+  if (dockAction === 'copy') doCopy();
+  else if (dockAction === 'back') goTo('clean');
+  else if (dockAction === 'result') goTo('result');
+  else goTo('check');
+});
+
+let ticking = false;
+function onScroll() {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.round(window.scrollY / max * 100)) : 0;
+    $('#readBar').style.width = pct + '%';
+    $('#readPct').textContent = `閱讀進度 ${pct}%`;
+    let cur = '';
+    for (const a of navLinks) {
+      if (a.hidden) continue;
+      const sec = document.getElementById(a.getAttribute('href').slice(1));
+      if (sec && !sec.hidden && sec.getBoundingClientRect().top < 140) cur = a.getAttribute('href');
+    }
+    navLinks.forEach((a) => {
+      const on = a.getAttribute('href') === cur;
+      if (on && !a.classList.contains('on')) {
+        const nav = $('#nav');
+        const left = a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2;
+        try { nav.scrollTo({ left, behavior: 'smooth' }); } catch (e) { nav.scrollLeft = left; }
+      }
+      a.classList.toggle('on', on);
+    });
+    updateDock();
+  });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
+
+/* ---------- 啟動 ---------- */
+load();
+renderQuiz();
+if (state.completed) renderResult();
+if (state.updated) $('#savedTxt').textContent = memoryOnly ? '這個瀏覽器無法暫存，重新整理後答案會消失' : '已載入你上次暫存的答案';
+onScroll();
+}
+</script>
+</body>
+</html>
