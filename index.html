@@ -152,6 +152,23 @@ details[open] .chev{transform:rotate(180deg)}
 .field:focus{border-color:var(--sage);outline:none}
 .count{text-align:right;font-size:12px;color:var(--ink-2);margin-top:4px}
 .qnav{display:grid;grid-template-columns:1fr auto 1.4fr;gap:8px;margin-top:18px;align-items:center}
+.sub{padding:14px 0;border-top:1px dashed var(--line)}
+.sub:first-of-type{border-top:0;padding-top:4px}
+.sub-q{font-weight:700;font-size:15px;margin-bottom:8px;line-height:1.5}
+.opts.row2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.row2 .opt{min-height:48px;padding:10px 12px;font-size:15px}
+.scalp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:20px 0 4px}
+.scalp-types{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.scalp-types span{background:var(--sage);color:#fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px}
+.scalp-types span.muted{background:var(--oat);color:var(--ink)}
+.scalp ul{margin:0 0 8px;padding-left:1.2em}
+.scalp li{margin:4px 0}
+.scalp-t{font-size:14px;font-weight:700;color:var(--sage-d);margin:10px 0 2px}
+.lines{margin:0;padding:0;list-style:none}
+.lines li{font-size:15px;padding:2px 0}
+.lines b{font-weight:500;color:var(--ink-2)}
+.inline-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:14px 16px;
+  min-height:52px;border-radius:14px;background:var(--sage-l);border:0;width:100%;text-align:left;color:var(--sage-d);font-weight:700;font-size:15px}
 .selcount{font-size:13px;color:var(--sage-d);min-height:20px;margin-top:10px}
 .saved{font-size:12px;color:var(--ink-2);text-align:center;margin-top:10px}
 
@@ -323,6 +340,7 @@ details.preview summary{padding:12px 14px;min-height:44px;font-size:14px;font-we
       <div class="habit-h"><span class="avatar">K</span>凱特的日常習慣</div>
       <p>我自己習慣每天洗頭、每次洗兩遍，但每個人的頭皮狀況不同，不一定要跟我一樣洗兩次。</p>
     </div>
+    <button class="inline-link" type="button" id="scalpLink">不確定自己是哪種頭皮？先做頭皮類型小檢測<span aria-hidden="true">→</span></button>
   </section>
 
   <!-- 4. 攻略二 -->
@@ -405,7 +423,7 @@ details.preview summary{padding:12px 14px;min-height:44px;font-size:14px;font-we
   <section id="check" data-read>
     <div class="sec-h">
       <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10.5l1.5 1.5 3-3M8.5 16.5l1.5 1.5 3-3"/></svg></span>
-      <div><span class="kicker">約 2 分鐘・全部選填</span><h2>養髮習慣自我檢測</h2></div>
+      <div><span class="kicker">約 3 分鐘・全部選填</span><h2>養髮習慣自我檢測</h2></div>
     </div>
     <p class="small" style="margin-bottom:14px">每一題都可以跳過，不需要留下任何個人資料。你勾選的內容只會暫存在這支手機的瀏覽器裡。</p>
     <div class="quiz" id="quiz">
@@ -439,6 +457,7 @@ details.preview summary{padding:12px 14px;min-height:44px;font-size:14px;font-we
       <dl class="sum-b" id="sumRows"></dl>
     </div>
 
+    <div id="scalpBox"></div>
     <h3 style="margin:24px 0 10px">可以先留意的日常保養方向</h3>
     <div id="focusList"></div>
     <div id="docBox"></div>
@@ -484,7 +503,7 @@ details.preview summary{padding:12px 14px;min-height:44px;font-size:14px;font-we
     <div class="btns" style="margin-top:14px">
       <button class="btn soft" type="button" id="clearBtn">清除我所有填寫的資料</button>
     </div>
-    <p class="foot">Kate's Hair Care・凱特的日常養髮攻略 V1.0<br>本網站不使用任何追蹤或分析工具</p>
+    <p class="foot">Kate's Hair Care・凱特的日常養髮攻略 V1.1<br>本網站不使用任何追蹤或分析工具</p>
   </section>
 </main>
 
@@ -536,7 +555,8 @@ const NUTRIENTS = [
 const QUESTIONS = [
   { id: 'q1', type: 'multi', title: '你目前最在意的頭髮困擾？', label: '目前的困擾',
     exclusive: '目前沒有困擾，想提前保養', other: '其他',
-    options: ['洗頭時掉髮較多', '梳頭時容易掉髮', '髮絲細軟、扁塌', '感覺髮量變少', '頭頂分線變寬', '頭皮容易出油', '頭皮乾燥', '頭皮容易搔癢或有頭皮屑', '髮絲乾燥、容易斷裂', '目前沒有困擾，想提前保養', '其他'] },
+    options: ['洗頭時掉髮較多', '梳頭時容易掉髮', '髮絲細軟、扁塌', '感覺髮量變少', '頭頂分線變寬', '髮絲乾燥、容易斷裂', '目前沒有困擾，想提前保養', '其他'] },
+  { id: 'scalp', type: 'scalp', title: '頭皮類型小檢測', label: '頭皮類型自我觀察' },
   { id: 'q2', type: 'multi', title: '你的頭皮清潔及保養習慣？', label: '頭皮清潔及保養習慣',
     options: ['每天洗頭', '每隔 2–3 天洗頭', '每次洗頭洗兩遍', '使用控油洗髮精', '使用較熱的水洗頭', '有時沒有完全吹乾頭皮', '有使用頭皮養護液', '沒有額外頭皮保養', '不確定自己的頭皮適合什麼產品'] },
   { id: 'q3', type: 'multi', title: '你的日常飲食習慣？', label: '飲食習慣',
@@ -553,19 +573,50 @@ const QUESTIONS = [
 ];
 const READ_ONLY = '暫時只想閱讀攻略';
 
+/* ---------- 頭皮類型小檢測（自我觀察參考，非診斷） ----------
+   q：題目；short：摘要和複製文字裡的簡稱；options：選項（單選）
+   改選項文字時，記得同步修改下方 classifyScalp() 裡對應的文字 */
+const SCALP_QUESTIONS = [
+  { id: 's1', q: '洗頭後多久，頭皮開始覺得油、髮根變扁塌？', short: '開始出油的時間', options: ['不到一天', '1–2 天', '3 天以上', '不確定'] },
+  { id: 's2', q: '洗完頭後，頭皮會覺得緊繃或乾癢嗎？', short: '洗後緊繃或乾癢', options: ['經常', '偶爾', '幾乎不會'] },
+  { id: 's3', q: '換洗髮精或染燙後，頭皮容易泛紅、刺癢嗎？', short: '換產品後泛紅刺癢', options: ['經常', '偶爾', '幾乎不會'] },
+  { id: 's4', q: '你的頭皮屑比較像哪一種？', short: '頭皮屑型態', options: ['白色細小乾屑', '偏黃、油油的或成塊', '幾乎沒有頭皮屑'] }
+];
+/* 每種類型的日常清潔及洗髮精挑選方向（最多 2 項） */
+const SCALP_TYPES = {
+  '偏油性傾向': ['依照出油速度調整洗頭頻率，出油快的話每天洗也沒關係，洗後把髮根確實吹乾。', '挑選標示清爽、控油，但洗完不會緊繃乾澀的洗髮精。'],
+  '偏乾性傾向': ['選擇溫和清潔的洗髮精，水溫維持微溫，不一定要每次洗兩遍。', '洗完頭先吹乾頭皮，吹風機保持距離、不要太燙。'],
+  '混合性傾向': ['洗髮精集中在頭皮，用指腹按摩後充分沖淨，避免清潔力過強的產品。', '潤髮乳、護髮素只抹在髮尾，不要直接接觸頭皮。'],
+  '偏敏感傾向': ['換產品時一次只換一樣，先觀察幾天再決定要不要繼續用。', '避開香味濃、刺激感強的產品，染燙前後給頭皮多一點休息時間。'],
+  '相對平衡': ['維持目前的清潔習慣，選擇溫和、用起來舒服的洗髮精就好。', '換季或作息改變時，留意頭皮出油或乾燥的變化，再微調洗頭頻率。']
+};
+function classifyScalp(a) {
+  const { s1, s2, s3, s4 } = a;
+  const answered = [s1, s2, s3, s4].filter(Boolean).length;
+  if (!answered) return [];
+  const oily = s1 === '不到一天' || (s1 === '1–2 天' && s4 === '偏黃、油油的或成塊');
+  const dry = s2 === '經常' || (s2 === '偶爾' && s4 === '白色細小乾屑') || (s1 === '3 天以上' && s2 === '偶爾');
+  const sensitive = s3 === '經常' || (s3 === '偶爾' && s2 === '經常');
+  const out = [];
+  if (oily && dry) out.push('混合性傾向');
+  else if (oily) out.push('偏油性傾向');
+  else if (dry) out.push('偏乾性傾向');
+  if (sensitive) out.push('偏敏感傾向');
+  if (!out.length && (s1 === '1–2 天' || s1 === '3 天以上') && s2 === '幾乎不會' && s3 !== '經常') out.push('相對平衡');
+  return out.length ? out : ['資訊不足'];
+}
+
 /* ---------- 保養關注方向（非診斷） ----------
    when：勾選到這些選項就顯示；tips：對應的建議（最多顯示 2 項） */
 const FOCUS = [
   { name: '頭皮清潔', rules: [
-    { when: ['頭皮容易出油'], tip: '依照出油狀況調整洗頭頻率，用指腹按摩後把洗髮精完全沖乾淨。' },
-    { when: ['頭皮容易搔癢或有頭皮屑'], tip: '先選擇溫和、適合自己頭皮的洗髮精，避免用指甲抓頭皮。' },
     { when: ['使用較熱的水洗頭'], tip: '把洗頭水溫調到微溫，過熱的水容易讓頭皮不舒服。' },
     { when: ['不確定自己的頭皮適合什麼產品'], tip: '先觀察自己的頭皮是偏油、偏乾還是容易敏感，再挑洗髮精會更有方向。' }
   ]},
   { name: '頭皮保濕及舒適度', rules: [
-    { when: ['頭皮乾燥'], tip: '避免清潔力過強的產品，洗頭水溫不要太高。' },
     { when: ['有時沒有完全吹乾頭皮'], tip: '洗完頭先吹乾頭皮，再吹髮尾，吹風機保持一點距離、不要太燙。' },
-    { when: ['頭皮容易搔癢或有頭皮屑'], tip: '留意最近換過的產品，若搔癢一直沒有改善，可以請皮膚科醫師看看。' }
+    { when: ['偏乾性傾向', '混合性傾向'], tip: '洗頭水溫維持微溫，洗後若覺得緊繃，可以減少一次洗兩遍的頻率。' },
+    { when: ['偏敏感傾向'], tip: '留意最近換過的產品，若泛紅、刺癢一直沒有改善，可以請皮膚科醫師看看。' }
   ]},
   { name: '髮絲養護', rules: [
     { when: ['髮絲乾燥、容易斷裂'], tip: '減少高溫造型的次數與溫度，梳頭時從髮尾慢慢往上梳開。' },
@@ -598,7 +649,7 @@ const LONG_DURATION = ['3–6 個月', '半年以上'];
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const blank = () => ({ answers: { q1: [], q2: [], q3: [], q4: [], q5: '', q6: [], q7: '', q1other: '' }, step: 0, completed: false, updated: 0 });
+const blank = () => ({ answers: { q1: [], scalp: { s1: '', s2: '', s3: '', s4: '' }, q2: [], q3: [], q4: [], q5: '', q6: [], q7: '', q1other: '' }, step: 0, completed: false, updated: 0 });
 let state = blank();
 let memoryOnly = false;
 
@@ -609,6 +660,14 @@ function load() {
       const d = JSON.parse(raw);
       const b = blank();
       state = { ...b, ...d, answers: { ...b.answers, ...(d.answers || {}) } };
+      state.answers.scalp = { ...b.answers.scalp, ...((d.answers && d.answers.scalp) || {}) };
+      // 只保留目前仍存在的選項（題目改版後舊答案不會出錯）
+      QUESTIONS.forEach((q) => {
+        const v = state.answers[q.id];
+        if (q.type === 'multi') state.answers[q.id] = Array.isArray(v) ? v.filter((x) => q.options.includes(x)) : [];
+        if (q.type === 'single' && !q.options.includes(v)) state.answers[q.id] = '';
+      });
+      SCALP_QUESTIONS.forEach((sq) => { if (!sq.options.includes(state.answers.scalp[sq.id])) state.answers.scalp[sq.id] = ''; });
       if (!(state.step >= 0 && state.step < QUESTIONS.length)) state.step = 0;
     }
   } catch (e) { memoryOnly = true; }
@@ -681,6 +740,7 @@ document.querySelectorAll('details.nut').forEach((d) => d.addEventListener('togg
 const checkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const isAnswered = (q) => {
   const v = state.answers[q.id];
+  if (q.type === 'scalp') return SCALP_QUESTIONS.some((sq) => v[sq.id]);
   return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
 };
 
@@ -688,8 +748,17 @@ function renderQuiz() {
   const i = state.step, q = QUESTIONS[i], n = QUESTIONS.length;
   const v = state.answers[q.id];
   let html = `<h3 class="qtitle">Q${i + 1}. ${esc(q.title)}</h3>
-    <p class="qhint">${q.type === 'multi' ? '可複選・選填' : q.type === 'single' ? '單選・選填' : '選填，想到什麼都可以寫'}</p>`;
-  if (q.type === 'text') {
+    <p class="qhint">${q.type === 'multi' ? '可複選・選填' : q.type === 'single' ? '單選・選填' : q.type === 'scalp' ? '依照最近一般的狀況回答・每小題單選・都可以不填' : '選填，想到什麼都可以寫'}</p>`;
+  if (q.type === 'scalp') {
+    html += SCALP_QUESTIONS.map((sq, si) => `<div class="sub"><p class="sub-q" id="sq-${sq.id}">${si + 1}. ${esc(sq.q)}</p>
+      <div class="opts ${sq.options.length === 4 || sq.options.length === 2 ? 'row2' : ''}" role="radiogroup" aria-labelledby="sq-${sq.id}">` +
+      sq.options.map((o, k) => {
+        const on = v[sq.id] === o;
+        return `<label class="opt radio ${on ? 'sel' : ''}"><input type="radio" name="${sq.id}" value="${esc(o)}" data-sub="${sq.id}" data-k="${k}" ${on ? 'checked' : ''}>
+          <span class="box">${checkSvg}</span><span>${esc(o)}</span></label>`;
+      }).join('') + '</div></div>').join('');
+    html += `<p class="small" style="margin:10px 0 0">結果只是自我觀察的參考，不是診斷。頭皮狀況也會隨季節、作息改變。</p>`;
+  } else if (q.type === 'text') {
     html += `<textarea class="field" id="q7Input" rows="5" maxlength="500" placeholder="${esc(q.placeholder)}">${esc(v || '')}</textarea>
       <div class="count"><span id="q7Count">${(v || '').length}</span> / 500</div>`;
   } else {
@@ -726,6 +795,7 @@ function updateSelCount() {
   let t = '';
   if (q.type === 'multi' && v.length) t = `已選 ${v.length} 項`;
   if (q.type === 'single' && v) t = `已選：${v}`;
+  if (q.type === 'scalp') { const c = SCALP_QUESTIONS.filter((sq) => v[sq.id]).length; if (c) t = `已回答 ${c} / ${SCALP_QUESTIONS.length} 小題`; }
   $('#selCount').textContent = t;
   const done = QUESTIONS.filter(isAnswered).length;
   $('#qDoneTxt').textContent = `已作答 ${done} 題`;
@@ -738,6 +808,17 @@ $('#qBody').addEventListener('change', (e) => {
   const inp = e.target;
   if (!inp.matches('input[type=checkbox],input[type=radio]')) return;
   const q = QUESTIONS[state.step];
+  if (q.type === 'scalp') {
+    const sq = SCALP_QUESTIONS.find((x) => x.id === inp.dataset.sub);
+    state.answers.scalp[sq.id] = sq.options[+inp.dataset.k];
+    document.querySelectorAll(`#qBody input[data-sub="${sq.id}"]`).forEach((b) => {
+      const on = sq.options[+b.dataset.k] === state.answers.scalp[sq.id];
+      b.checked = on; b.closest('.opt').classList.toggle('sel', on);
+    });
+    if (state.completed) renderResult();
+    save(); updateSelCount(); updateDock();
+    return;
+  }
   const val = q.options[+inp.dataset.k];
   if (q.type === 'single') {
     state.answers[q.id] = val;
@@ -799,7 +880,7 @@ function finish() {
 /* ---------- 結果 ---------- */
 function allSelected() {
   const a = state.answers;
-  return [...a.q1, ...a.q2, ...a.q3, ...a.q4, ...a.q6, a.q5].filter(Boolean);
+  return [...a.q1, ...classifyScalp(a.scalp).filter((x) => x !== '資訊不足'), ...a.q2, ...a.q3, ...a.q4, ...a.q6, a.q5].filter(Boolean);
 }
 function q1Display() {
   const a = state.answers;
@@ -808,6 +889,12 @@ function q1Display() {
 function displayFor(q) {
   const v = state.answers[q.id];
   if (q.id === 'q1') return q1Display();
+  if (q.type === 'scalp') {
+    const out = SCALP_QUESTIONS.filter((sq) => v[sq.id]).map((sq) => `${sq.short}：${v[sq.id]}`);
+    const types = classifyScalp(v);
+    if (out.length) out.push(`參考類型：${types.join('＋')}`);
+    return out;
+  }
   if (Array.isArray(v)) return v;
   return v && String(v).trim() ? [String(v).trim()] : [];
 }
@@ -817,17 +904,19 @@ function buildText() {
     const items = displayFor(q);
     lines.push(`${q.label}：`);
     if (!items.length) lines.push('未填寫');
-    else if (q.type !== 'multi') lines.push(items[0]);
+    else if (q.type === 'single' || q.type === 'text') lines.push(items[0]);
     else items.forEach((x) => lines.push(`・${x}`));
     lines.push('');
   });
   return lines.join('\n').trim();
 }
-function needDoctor() {
-  const a = state.answers;
-  if (a.q1.some((x) => DOCTOR_TRIGGERS.includes(x))) return true;
-  if (a.q1.some((x) => LOSS_ITEMS.includes(x)) && LONG_DURATION.includes(a.q5)) return true;
-  return false;
+function doctorReasons() {
+  const a = state.answers, r = [];
+  a.q1.filter((x) => DOCTOR_TRIGGERS.includes(x)).forEach((x) => r.push(x));
+  if (a.q1.some((x) => LOSS_ITEMS.includes(x)) && LONG_DURATION.includes(a.q5)) r.push(`掉髮狀況持續${a.q5}`);
+  if (a.scalp.s4 === '偏黃、油油的或成塊') r.push('頭皮屑偏黃、油油的或成塊');
+  if (a.scalp.s3 === '經常') r.push('頭皮經常泛紅、刺癢');
+  return r;
 }
 function renderResult() {
   $('#result').hidden = false; $('#navResult').hidden = false;
@@ -839,6 +928,7 @@ function renderResult() {
     let body;
     if (!items.length) body = '<span class="empty">未填寫</span>';
     else if (q.type === 'text') body = `<span style="white-space:pre-wrap">${esc(items[0])}</span>`;
+    else if (q.type === 'scalp') body = `<ul class="lines">${items.map((x) => { const i = x.indexOf('：'); return `<li><b>${esc(x.slice(0, i))}：</b>${esc(x.slice(i + 1))}</li>`; }).join('')}</ul>`;
     else body = `<div class="chips">${items.map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
     return `<div class="row"><dt>${esc(q.label)}</dt><dd>${body}</dd></div>`;
   }).join('');
@@ -856,8 +946,20 @@ function renderResult() {
   $('#focusList').innerHTML = cards.length ? cards.join('') :
     `<div class="focus"><h4>維持目前的好習慣</h4><ul><li>${sel.length ? '從你勾選的內容來看，目前沒有特別需要調整的方向，繼續維持就很好。' : '你還沒有勾選內容，可以按「修改我的答案」補上，摘要會更貼近你的狀況。'}</li><li>可以回頭看看四個攻略，挑一個最容易開始的習慣試試看。</li></ul></div>`;
 
-  $('#docBox').innerHTML = needDoctor()
-    ? `<div class="doc"><b>溫柔提醒</b><p style="margin:6px 0 0">你勾選的狀況（例如分線變寬、髮量變少，或掉髮狀況持續了一段時間），建議可以找皮膚科醫師評估，了解真正的原因，會比自己猜更安心。</p></div>` : '';
+  const types = classifyScalp(state.answers.scalp);
+  if (!types.length) $('#scalpBox').innerHTML = '';
+  else {
+    const real = types.filter((t) => SCALP_TYPES[t]);
+    $('#scalpBox').innerHTML = `<div class="scalp"><h3>頭皮類型參考</h3>
+      <div class="scalp-types">${types.map((t) => `<span class="${SCALP_TYPES[t] ? '' : 'muted'}">${esc(t)}</span>`).join('')}</div>
+      ${real.length ? real.map((t) => `<p class="scalp-t">${esc(t)}：清潔及挑選洗髮精的方向</p><ul>${SCALP_TYPES[t].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')
+        : '<p class="small">回答的小題還不夠，暫時無法整理出參考類型。可以按「修改我的答案」補上。</p>'}
+      <p class="small" style="margin:6px 0 0">依照你的自我觀察整理，不是診斷。頭皮可能同時有好幾種傾向，也會隨季節、作息改變。</p></div>`;
+  }
+
+  const reasons = doctorReasons();
+  $('#docBox').innerHTML = reasons.length
+    ? `<div class="doc"><b>溫柔提醒</b><p style="margin:6px 0 0">你提到「${reasons.map(esc).join('」、「')}」，建議可以找皮膚科醫師評估，了解真正的原因，會比自己猜更安心。</p></div>` : '';
 
   const readOnly = state.answers.q6.includes(READ_ONLY);
   $('#shareTitle').textContent = readOnly ? '慢慢看就好' : '想讓凱特幫你看看嗎？';
@@ -947,6 +1049,9 @@ igBtn.addEventListener('keydown', (e) => { if (!igValid && (e.key === 'Enter' ||
 /* ---------- 修改 / 重新填寫 / 返回 / 清除 ---------- */
 $('#editBtn').addEventListener('click', () => { state.step = 0; save(); renderQuiz(); goTo('check'); });
 $('#backBtn').addEventListener('click', () => goTo('clean'));
+$('#scalpLink').addEventListener('click', () => {
+  state.step = QUESTIONS.findIndex((q) => q.type === 'scalp'); save(); renderQuiz(); goTo('check');
+});
 function resetAll(msg, scrollTo) {
   try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) {}
   state = blank();
